@@ -9,7 +9,7 @@ SetCompressor /SOLID lzma
 !define PROGID "AngleView.Image"
 !define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\AngleView"
 !ifndef VERSION
-  !define VERSION "0.2.0"
+  !define VERSION "0.2.1"
 !endif
 !ifndef SRC
   !define SRC "..\target\x86_64-pc-windows-gnu\release"
@@ -89,6 +89,7 @@ VIAddVersionKey /LANG=${LANG_RUSSIAN} "ProductVersion" "${VERSION}"
   !insertmacro ${MACRO} svgz
   !insertmacro ${MACRO} tga
   !insertmacro ${MACRO} qoi
+  !insertmacro ${MACRO} avif
 !macroend
 
 Section "${APP}" SecMain
@@ -150,7 +151,7 @@ SectionEnd
   !insertmacro MUI_DESCRIPTION_TEXT ${SecMain} "Сама программа."
   !insertmacro MUI_DESCRIPTION_TEXT ${SecBg} "Файл нейросети BiRefNet для пункта «Удалить фон» и опции в экспорте. Работает без интернета."
   !insertmacro MUI_DESCRIPTION_TEXT ${SecDesktop} "Значок на рабочем столе."
-  !insertmacro MUI_DESCRIPTION_TEXT ${SecDefault} "Назначить ${APP} программой по умолчанию для JPEG, PNG, GIF, WebP, BMP, TIFF, ICO, JPEG XL, SVG, TGA и QOI. В конце откроются «Приложения по умолчанию» Windows: там нужно один раз нажать «Установить по умолчанию»."
+  !insertmacro MUI_DESCRIPTION_TEXT ${SecDefault} "Назначить ${APP} программой по умолчанию для JPEG, PNG, GIF, WebP, AVIF, BMP, TIFF, ICO, JPEG XL, SVG, TGA и QOI. В конце откроются «Приложения по умолчанию» Windows: там нужно один раз нажать «Установить по умолчанию»."
 !insertmacro MUI_FUNCTION_DESCRIPTION_END
 
 Function .onInstSuccess
