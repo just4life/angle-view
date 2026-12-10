@@ -108,7 +108,7 @@ pub fn open_default(path: &Path) {
 }
 
 pub fn copy_image(path: &Path) -> Result<(), String> {
-    let img = image::open(path).map_err(|e| e.to_string())?.to_rgba8();
+    let img = crate::decode::load_dynamic(path)?.to_rgba8();
     let mut cb = arboard::Clipboard::new().map_err(|e| e.to_string())?;
     cb.set_image(arboard::ImageData {
         width: img.width() as usize,

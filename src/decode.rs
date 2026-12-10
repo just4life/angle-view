@@ -28,6 +28,12 @@ pub struct Decoded {
 const ANIMATION_BUDGET: usize = 1_200_000_000;
 
 pub fn decode_full(path: &Path, max_side: u32) -> Result<Decoded, String> {
+    // Sniff content before extension-based animation decoding: an AVIF renamed
+    // to .png is still an AVIF, not a malformed PNG.
+    if formats::is_avif(path) {
+        let img = decode_avif(path)?;
+        return Ok(single(img, max_side, "AVIF".into()));
+    }
     match formats::kind_of(path) {
         Some(formats::Kind::Video) => return Err(msg_video()),
         Some(formats::Kind::Pending) => return Err(msg_pending(path)),
@@ -67,6 +73,9 @@ pub fn decode_full(path: &Path, max_side: u32) -> Result<Decoded, String> {
 }
 
 fn open_dynamic(path: &Path) -> Result<DynamicImage, String> {
+    if formats::is_avif(path) {
+        return decode_avif(path);
+    }
     let mut reader = ImageReader::open(path).map_err(err)?.with_guessed_format().map_err(err)?;
     reader.no_limits();
     let mut decoder = reader.into_decoder().map_err(err)?;
@@ -76,6 +85,15 @@ fn open_dynamic(path: &Path) -> Result<DynamicImage, String> {
         img.apply_orientation(o);
     }
     Ok(img)
+}
+
+fn decode_avif(path: &Path) -> Result<DynamicImage, String> {
+    let img = avif_rust::image_from_file(path).map_err(err)?;
+    let width = u32::try_from(img.width).map_err(|_| "AVIF: слишком большая ширина")?;
+    let height = u32::try_from(img.height).map_err(|_| "AVIF: слишком большая высота")?;
+    let buf = image::RgbaImage::from_raw(width, height, img.rgba)
+        .ok_or("AVIF: некорректный размер буфера пикселей")?;
+    Ok(DynamicImage::ImageRgba8(buf))
 }
 
 fn single(img: DynamicImage, max_side: u32, format: String) -> Decoded {
