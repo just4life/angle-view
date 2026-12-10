@@ -71,9 +71,9 @@
 
 | Открывает | Сохраняет |
 |---|---|
-| JPEG, PNG, APNG, GIF, WebP, BMP, TIFF, ICO, TGA, QOI, JPEG XL, SVG | JPEG, PNG, WebP (без потерь), GIF, BMP, TIFF |
+| JPEG, PNG, APNG, GIF, WebP, AVIF, BMP, TIFF, ICO, TGA, QOI, JPEG XL, SVG | JPEG, PNG, WebP (без потерь), GIF, BMP, TIFF |
 
-HEIC, AVIF, RAW и видео видны в сетке и открываются кнопкой «в программе по умолчанию». Их поддержка через системные кодеки Windows запланирована.
+HEIC, RAW и видео видны в сетке и открываются кнопкой «в программе по умолчанию». Их поддержка через системные кодеки Windows запланирована.
 
 ## Скачать и установить
 
@@ -213,7 +213,7 @@ docs/screenshots/    скриншоты для этой страницы
 
 - Печать.
 - Фильтры и эффекты (контраст, экспозиция, уровни, кривые), редактирование метаданных.
-- HEIC, AVIF, JPEG XR, RAW и видео через системные кодеки Windows (WIC, Media Foundation).
+- HEIC, JPEG XR, RAW и видео через системные кодеки Windows (WIC, Media Foundation).
 - Поиск по дате и тегам, цветовые профили ICC, 360° панорамы.
 
 ## Лицензия
@@ -230,5 +230,5 @@ It also removes image backgrounds offline on the CPU with [BiRefNet](https://git
 
 - **Download:** installer and portable exe on the [Releases](https://github.com/just4life/angle-view/releases/latest) page. The UI is in Russian.
 - **Build:** `scripts\fetch-model.ps1` then `cargo build --release` (Rust stable 1.95+); `makensis /DSRC=..\target\release installer\AngleView.nsi` for the installer.
-- **Formats:** opens JPEG, PNG, APNG, GIF, WebP, BMP, TIFF, ICO, TGA, QOI, JPEG XL, SVG.
+- **Formats:** opens JPEG, PNG, APNG, GIF, WebP, AVIF, BMP, TIFF, ICO, TGA, QOI, JPEG XL, SVG.
 - **License:** MIT.
